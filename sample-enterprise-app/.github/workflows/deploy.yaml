@@ -1,0 +1,34 @@
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "staging"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Terraform apply
+        run: |
+          echo "Apply infrastructure changes before application rollout."
+          # terraform -chdir=infra/terraform apply -auto-approve
+
+      - name: Apply config
+        run: kubectl apply -f infra/k8s/configmap.yaml
+
+      - name: Roll out worker
+        run: kubectl apply -f infra/k8s/worker-deployment.yaml
+
+      - name: Roll out api
+        run: kubectl apply -f infra/k8s/api-deployment.yaml
+
+      # Deployment sequencing matters for event-driven changes: the consumer
+      # should be ready before the producer starts publishing.

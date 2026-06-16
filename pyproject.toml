@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-sdlc-architecture-review-agent"
+version = "0.1.0"
+description = "Agentic SDLC workflow that reviews issues or PR diffs and produces an architecture decision pack for human review."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "AI-SDLC Platform Team" }]
+keywords = ["sdlc", "architecture-review", "agentic", "llm", "rag", "governance"]
+
+dependencies = [
+    "typer>=0.9",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.30"]
+langgraph = ["langgraph>=0.2"]
+vector = ["faiss-cpu>=1.7", "numpy>=1.24"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+ai-sdlc = "ai_sdlc.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

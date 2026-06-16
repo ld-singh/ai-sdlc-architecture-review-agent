@@ -1,0 +1,53 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#58a6ff"/>
+      <stop offset="1" stop-color="#3fb950"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1232" height="592" rx="18" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <rect x="24" y="24" width="10" height="592" rx="5" fill="url(#accent)"/>
+
+  <!-- eyebrow -->
+  <text x="76" y="118" fill="#58a6ff" font-size="24" font-weight="700" letter-spacing="3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">AGENTIC AI-SDLC</text>
+
+  <!-- title -->
+  <text x="74" y="216" fill="#e6edf3" font-size="74" font-weight="800">Architecture Review Agent</text>
+
+  <!-- tagline -->
+  <text x="76" y="286" fill="#8b949e" font-size="29">Agentic, RAG-grounded architecture review for enterprise delivery.</text>
+  <text x="76" y="328" fill="#8b949e" font-size="29">An automated architecture gate that keeps a human accountable.</text>
+
+  <!-- feature chips -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="23">
+    <text x="76" y="406" fill="#3fb950">Multi-agent</text>
+    <text x="248" y="406" fill="#484f58">|</text>
+    <text x="272" y="406" fill="#3fb950">RAG</text>
+    <text x="338" y="406" fill="#484f58">|</text>
+    <text x="362" y="406" fill="#3fb950">CI/CD gate</text>
+    <text x="512" y="406" fill="#484f58">|</text>
+    <text x="536" y="406" fill="#3fb950">Guardrails</text>
+    <text x="686" y="406" fill="#484f58">|</text>
+    <text x="710" y="406" fill="#3fb950">Human-in-the-loop</text>
+    <text x="980" y="406" fill="#484f58">|</text>
+    <text x="1004" y="406" fill="#3fb950">Offline</text>
+  </g>
+
+  <!-- terminal -->
+  <rect x="74" y="446" width="1088" height="104" rx="12" fill="#010409" stroke="#30363d" stroke-width="2"/>
+  <circle cx="102" cy="476" r="6" fill="#ff7b72"/>
+  <circle cx="124" cy="476" r="6" fill="#d29922"/>
+  <circle cx="146" cy="476" r="6" fill="#3fb950"/>
+  <text x="100" y="524" fill="#58a6ff" font-size="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ ai-sdlc review-pr --repo . --pr 42</text>
+  <text x="630" y="524" fill="#8b949e" font-size="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-&gt; decision pack + approval gate</text>
+
+  <!-- footer -->
+  <text x="76" y="598" fill="#6e7681" font-size="20" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">MIT  |  Python 3.11+  |  reviews issues and pull requests  |  runs fully offline by default</text>
+</svg>

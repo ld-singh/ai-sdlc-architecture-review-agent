@@ -1,0 +1,96 @@
+diff --git a/services/api/app.py b/services/api/app.py
+index 1111111..2222222 100644
+--- a/services/api/app.py
++++ b/services/api/app.py
+@@ -30,8 +30,20 @@ class ApiService:
+     def create_order(self, customer_id: str, amount_cents: int) -> Order:
+         order = Order(
+             order_id=uuid.uuid4().hex,
+             customer_id=customer_id,
+             amount_cents=amount_cents,
+         )
+         self.store.save(order)
+-        self._notify_worker(order)
++        self._publish_order_created(order)
+         return order
+
+-    def _notify_worker(self, order: Order) -> None:
+-        _ = (self.worker_url, order.order_id)
++    def _publish_order_created(self, order: Order) -> None:
++        # Publish an OrderCreated event to the broker instead of calling the worker.
++        event = {
++            "event_type": "OrderCreated",
++            "schema_version": 1,
++            "order_id": order.order_id,
++            "customer_id": order.customer_id,
++            "amount_cents": order.amount_cents,
++        }
++        self._broker.publish(topic="order-created", message=event)
+diff --git a/services/worker/worker.py b/services/worker/worker.py
+index 3333333..4444444 100644
+--- a/services/worker/worker.py
++++ b/services/worker/worker.py
+@@ -20,6 +20,21 @@ class Worker:
+     @property
+     def queue_url(self) -> str:
+         return os.getenv("ORDER_QUEUE_URL", "")
+
+-    def handle(self, order_id: str) -> str:
+-        return self.updater.process_order(order_id)
++    def consume_order_created(self, event: dict) -> str:
++        # Consume an OrderCreated event and update downstream order status.
++        order_id = event["order_id"]
++        if self._already_processed(order_id):
++            # Idempotency guard against at-least-once delivery.
++            return "duplicate-ignored"
++        status = self.updater.process_order(order_id)
++        self._mark_processed(order_id)
++        return status
++
++    def _already_processed(self, order_id: str) -> bool:
++        return order_id in self.updater.processed
++
++    def _mark_processed(self, order_id: str) -> None:
++        self.updater.processed.setdefault(order_id, "fulfilled")
+diff --git a/infra/k8s/configmap.yaml b/infra/k8s/configmap.yaml
+index 5555555..6666666 100644
+--- a/infra/k8s/configmap.yaml
++++ b/infra/k8s/configmap.yaml
+@@ -8,4 +8,5 @@ data:
+   WORKER_URL: "http://worker.internal:8080/process"
+-  ORDER_QUEUE_URL: ""
++  ORDER_QUEUE_URL: "https://broker.internal/order-created"
++  ORDER_EVENT_SCHEMA_VERSION: "1"
+diff --git a/infra/terraform/main.tf b/infra/terraform/main.tf
+index 7777777..8888888 100644
+--- a/infra/terraform/main.tf
++++ b/infra/terraform/main.tf
+@@ -38,3 +38,14 @@ resource "aws_db_instance" "primary" {
+ }
++
++resource "aws_sqs_queue" "order_created_dlq" {
++  name                      = "${var.environment}-order-created-dlq"
++  message_retention_seconds = 1209600
++}
++
++resource "aws_sqs_queue" "order_created" {
++  name                       = "${var.environment}-order-created"
++  visibility_timeout_seconds = 60
++  redrive_policy = jsonencode({
++    deadLetterTargetArn = aws_sqs_queue.order_created_dlq.arn
++    maxReceiveCount     = 5
++  })
++}
+diff --git a/.github/workflows/ci.yaml b/.github/workflows/ci.yaml
+index 9999999..aaaaaaa 100644
+--- a/.github/workflows/ci.yaml
++++ b/.github/workflows/ci.yaml
+@@ -22,3 +22,9 @@ jobs:
+       - name: Unit tests
+         run: pytest -q
++
++      - name: Contract tests
++        run: pytest -q tests/contract
++
++      - name: Integration tests
++        run: pytest -q tests/integration

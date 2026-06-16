@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-config
+data:
+  LOG_LEVEL: "info"
+  DB_HOST: "orders-db.internal"
+  DB_PORT: "5432"
+  WORKER_URL: "http://worker.internal:8080/process"
+  # ORDER_QUEUE_URL is intentionally empty in the baseline. An event-driven
+  # change would set this and add the broker connection details. Secrets must
+  # not be added here. They belong in the secret manager.
+  ORDER_QUEUE_URL: ""

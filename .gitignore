@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+*.local
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated run artifacts
+outputs/
+
+# Editor noise
+.idea/
+.vscode/
+*.swp
+.DS_Store

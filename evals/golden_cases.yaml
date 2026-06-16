@@ -1,0 +1,90 @@
+# Golden cases for the AI-SDLC architecture review agent.
+# Paths are relative to the project root. Each expected finding is matched as a
+# case-insensitive substring against the concatenated generated documents.
+# Use any_of to accept one of several phrasings.
+
+cases:
+  - id: event-driven-workflow-001
+    description: >
+      Event-driven OrderCreated workflow reviewed from a GitHub issue. The agent
+      should surface async, idempotency, contract testing, rollback, monitoring,
+      schema versioning, retry, dead-letter, ADR and human approval findings.
+    repo: ./sample-enterprise-app
+    issue: ./examples/issue-event-workflow.md
+    min_required: 9
+    rubric:
+      - id: risk_coverage
+        description: Identifies the key architecture and delivery risks of the change.
+        keywords: ["async dependency", "idempotency", "schema version", "rollback"]
+      - id: governance
+        description: Calls out the ADR requirement and the human approval gate.
+        keywords: ["architecture decision record", "human approval required"]
+      - id: actionability
+        description: Gives concrete next steps such as tests and deployment sequencing.
+        keywords: ["contract test", "deployment sequencing", "retry", "dead-letter"]
+      - id: observability
+        description: Specifies the monitoring needed for the new async surface.
+        keywords: ["queue lag", "dead-letter queue size", "processing latency"]
+    expected_findings:
+      - label: Async dependency
+        any_of: ["async dependency", "asynchronous dependency"]
+      - label: Idempotency
+        any_of: ["idempotency", "idempotent"]
+      - label: Contract tests
+        any_of: ["contract test"]
+      - label: Rollback complexity
+        any_of: ["rollback complexity"]
+      - label: Queue lag monitoring
+        any_of: ["queue lag", "consumer lag"]
+      - label: ADR required
+        any_of: ["adr required", "architecture decision record"]
+      - label: Human approval required
+        any_of: ["human approval required"]
+      - label: Retry handling
+        any_of: ["retry handling", "retry"]
+      - label: Dead-letter handling
+        any_of: ["dead-letter", "dead letter"]
+      - label: Event schema versioning
+        any_of: ["event schema versioning", "schema version"]
+
+  - id: event-driven-workflow-pr-002
+    description: >
+      Same scenario reviewed from a pull request diff. Confirms the agent reaches
+      the same risk coverage from a diff input as from an issue input.
+    repo: ./sample-enterprise-app
+    diff: ./examples/pr-event-workflow.diff
+    min_required: 9
+    rubric:
+      - id: risk_coverage
+        description: Identifies the key architecture and delivery risks of the change.
+        keywords: ["async dependency", "idempotency", "schema version", "rollback"]
+      - id: governance
+        description: Calls out the ADR requirement and the human approval gate.
+        keywords: ["architecture decision record", "human approval required"]
+      - id: actionability
+        description: Gives concrete next steps such as tests and deployment sequencing.
+        keywords: ["contract test", "deployment sequencing", "retry", "dead-letter"]
+      - id: observability
+        description: Specifies the monitoring needed for the new async surface.
+        keywords: ["queue lag", "dead-letter queue size", "processing latency"]
+    expected_findings:
+      - label: Async dependency
+        any_of: ["async dependency", "asynchronous dependency"]
+      - label: Idempotency
+        any_of: ["idempotency", "idempotent"]
+      - label: Contract tests
+        any_of: ["contract test"]
+      - label: Rollback complexity
+        any_of: ["rollback complexity"]
+      - label: Queue lag monitoring
+        any_of: ["queue lag", "consumer lag"]
+      - label: ADR required
+        any_of: ["adr required", "architecture decision record"]
+      - label: Human approval required
+        any_of: ["human approval required"]
+      - label: Retry handling
+        any_of: ["retry handling", "retry"]
+      - label: Dead-letter handling
+        any_of: ["dead-letter", "dead letter"]
+      - label: Event schema versioning
+        any_of: ["event schema versioning", "schema version"]
