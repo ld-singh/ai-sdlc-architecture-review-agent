@@ -82,8 +82,9 @@ judge calibration and faithfulness.
 
 ## Memory
 
-There is no persistence across runs today. The model is four memory types mapped
-onto the architecture.
+There is no persistence across runs today. A useful way to frame the improvements
+is as four memory types mapped onto the architecture: long-term semantic, feedback,
+episodic and procedural.
 
 - **Persistent repository index (long-term semantic memory).** Cache embeddings and
   an architecture summary of the repository and update incrementally, instead of
