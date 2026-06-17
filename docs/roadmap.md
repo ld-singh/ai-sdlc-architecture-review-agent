@@ -14,8 +14,9 @@ The same retrieved context is reused across agents within a run and across runs 
 the same repository, so caching and routing are the highest-return levers.
 
 - **Exact tokenisation.** Replace the characters-per-token heuristic in
-  `token_estimator.py` with `tiktoken` for OpenAI and the Anthropic token counting
-  API. Trade-off: optional dependency, so keep the heuristic as the offline default.
+  `ai_sdlc/tools/token_estimator.py` with `tiktoken` for OpenAI and the Anthropic
+  token counting API. Trade-off: optional dependency, so keep the heuristic as the
+  offline default.
 - **Prompt caching of stable context.** The system prompt plus the retrieved
   repository context is identical across the six agents in a run and largely stable
   across pull requests on the same repository. Mark it cacheable (Anthropic
@@ -45,7 +46,7 @@ agent. The main gaps are input-side and groundedness.
   attack surface for any agent that reads arbitrary repository content.
 - **Groundedness and citation guardrail.** Validate that every finding cites a file
   that exists in the retrieved set, so the model cannot invent file paths. Findings
-  already carry `sources`; add the check in `guardrails.py`.
+  already carry `sources`; add the check in `ai_sdlc/guardrails.py`.
 - **Secret and PII redaction before egress.** Redact secrets and PII from the diff
   and context before they leave for a provider. The security agent flags these
   conceptually, but the tooling itself should not transmit them.
