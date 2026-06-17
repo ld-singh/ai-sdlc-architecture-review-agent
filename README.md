@@ -408,6 +408,9 @@ after human approval, a real semantic embedder behind the existing interface,
 extending genuine LLM reasoning to the remaining agents, tracing, and more golden
 cases.
 
+A detailed, prioritised roadmap with trade-offs across token economics, guardrails,
+evaluation, memory and agent context exchange is in [docs/roadmap.md](docs/roadmap.md).
+
 ## Documentation
 
 - [Run it on your own repository](docs/usage.md)
@@ -417,6 +420,7 @@ cases.
 - [Cost and latency](docs/cost-latency.md)
 - [Security model](docs/security-model.md)
 - [How it runs in a real organization](docs/integration.md)
+- [Roadmap](docs/roadmap.md)
 - [Demo script](docs/demo-script.md)
 - [Contributor guide](CLAUDE.md)
 
